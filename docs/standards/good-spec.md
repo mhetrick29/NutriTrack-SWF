@@ -1,6 +1,6 @@
 # What a good spec is
 
-**STRAWMAN.** Drafted from the founding report and Warp's spec agent. The real standard is Matt's. Edit this freely; the `spec-writer` skill checks its output against whatever is here.
+Matt's working standard, started from the founding report and Warp's spec agent. Refine it from real failures: log the failure in `docs/lessons.md`, and change this list when the same defect recurs. The `spec-writer` skill checks its output against whatever is here.
 
 ## Bet / Revisit when
 
