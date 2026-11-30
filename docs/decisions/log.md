@@ -2,6 +2,11 @@
 
 Newest first. Each entry: the decision, the why, and what would change our mind.
 
+## 2026-11-30 — Constitution rule 3: estimate marker is small, note is on demand
+- **Decided:** Estimated values carry a small, consistent marker (such as "~"). The confidence note moves behind a tap or hover. Overridden values lose the marker.
+- **Why:** The first draft required a clear marker and an inline confidence note. Matt said that would be a visual distraction. The marker is what protects against trusting a guess; the note is what clutters.
+- **Revisit when:** Matt's visual check finds the marker is too easy to miss, or he catches himself trusting an estimate.
+
 ## 2026-11-30 — Standing roles wait for a merged feature
 - **Decided:** Build only the forward pass first. No steward, feature-map keeper, monitor or observer until one feature has merged.
 - **Why:** They watch things that do not exist yet. The report itself says to push one small feature through by hand before any large run.
