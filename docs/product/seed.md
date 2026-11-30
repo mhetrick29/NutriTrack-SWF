@@ -43,6 +43,5 @@ Two reasons to build it: ship something useful, and give the factory a real subj
 
 ## Known constraints from the founding conversation
 
-- Work data must never go into this project.
-- The app will call a model API, so a spend limit must exist before the first run.
+- If the app calls a paid service such as a model API, a spend limit must exist before the first call.
 - The first build is a local prototype in which each acceptance scenario visibly passes or fails.
