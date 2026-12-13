@@ -82,17 +82,21 @@ The day screen shows consumed, target and remaining for calories and each macro.
 
 ### Story 5: Correct a food's nutrition (Priority: P1)
 
-Matt can change a food's calories and macros, for example when the database disagrees with the package. When he saves, his corrected version goes into his personal layer and is used from then on.
+Matt can change a food's stated amount and its calories and macros for that amount, for example when the database disagrees with the package. When he saves, his corrected version goes into his personal layer and is used from then on. He can also rename a food or remove it from his personal layer.
 
 **Why this priority:** Matt called this important. The personal layer is the most valuable part of the app, and corrections build it.
 
 **Acceptance scenarios:**
 
-1. **Given** I am logging a USDA food, **When** I change its nutrition values and save, **Then** the entry uses my values and a personal copy is saved. *Check:* automated test.
+1. **Given** I am logging a USDA food, **When** I change its stated amount or its nutrition values and save, **Then** the entry uses my values and a personal copy is saved. *Check:* automated test.
+1a. **Given** a food saved as 52 g with 200 kcal, **When** I change the amount to 48 g and the calories to 185 and save, **Then** logging 96 g of it gives 370 kcal. *Check:* automated test.
 2. **Given** a personal copy exists, **When** I search for that food, **Then** my copy appears and the original USDA result for that food does not. *Check:* automated test. *(See Open Questions.)*
 3. **Given** a food I corrected, **When** I view entries logged before the correction, **Then** they keep their old values. *Check:* automated test.
 4. **Given** my corrected food, **When** I view it, **Then** it shows no estimate marker, because the numbers are mine. *Check:* Matt's visual check.
 5. **Given** the original USDA record, **When** I correct it, **Then** the original is unchanged. *Check:* automated test.
+6. **Given** an entry I already logged, **When** I correct its food from that entry and save, **Then** that entry and all future entries use the correction, and every other past entry is unchanged. *Check:* automated test.
+7. **Given** a food in my personal layer, **When** I rename it, **Then** search shows the new name, and past entries keep the name they were logged with. *Check:* automated test.
+8. **Given** a food in my personal layer, **When** I remove it by swiping left or using the menu, **Then** it no longer appears in my list or search, past entries are unchanged, and the USDA original appears in search again if it came from USDA. *Check:* automated test and a recorded run of the app.
 
 ### Story 6: Edit and delete entries; export my data (Priority: P1)
 
@@ -104,7 +108,7 @@ Matt can change an entry's quantity, unit, meal or date, or delete it. He can ex
 
 1. **Given** an entry, **When** I change its quantity, **Then** its values recalculate from the values stored with the entry, not from the food's current values. *Check:* automated test.
 2. **Given** an entry, **When** I move it to another meal or date, **Then** both days' totals update. *Check:* automated test.
-3. **Given** an entry, **When** I delete it, **Then** it disappears and the totals update. *Check:* automated test.
+3. **Given** an entry, **When** I delete it by swiping left or using the menu, **Then** it disappears and the totals update. *Check:* automated test and a recorded run of the app.
 4. **Given** I tap Export, **When** the download finishes, **Then** I have JSON and CSV files containing every entry, food, target and usage timestamp. *Check:* automated test that the export contains every record in the database, and Matt opens the files.
 
 ### Story 7: Use it on my phone (Priority: P1, built last)
@@ -147,6 +151,15 @@ Matt can see each day of the week with its calories against that day's target.
 **Acceptance scenarios:**
 
 1. **Given** logs for several days, **When** I open the week view, **Then** each day shows calories against the target that applied on that day. *Check:* automated test and a recorded run of the app.
+
+### Story 11: Apply a correction to past entries (Priority: P3, stretch)
+
+When Matt saves a correction to a food, he can choose to also update past entries that used it. By default nothing past changes. Build this only after the rest.
+
+**Acceptance scenarios:**
+
+1. **Given** I am saving a correction to a food I have logged before, **When** I choose "also update past entries" and save, **Then** every past entry that used that food is recalculated from the corrected values and the day totals update. *Check:* automated test.
+2. **Given** the same screen, **When** I do not choose it, **Then** past entries are unchanged. *Check:* automated test.
 
 ## Edge Cases and Failures
 
@@ -198,7 +211,7 @@ Matt can see each day of the week with its calories against that day's target.
 - **FR-028:** The system MUST mark any value entered in a non-weight unit with the estimate marker.
 - **FR-029:** The system MUST show a plus button next to each of Breakfast, Lunch, Dinner and Snacks, and a general add button that defaults to Lunch.
 - **FR-030:** The system MUST NOT choose a meal by the time of day.
-- **FR-031:** The system MUST store with each entry the nutrition values it was logged with, and MUST NOT change them when the food is later corrected.
+- **FR-031:** The system MUST store with each entry the nutrition values it was logged with, and MUST NOT change them when the food is later corrected, except as FR-051 allows.
 - **FR-032:** The system MUST track and display calories, protein, carbs and fat only, while storing the full USDA nutrient record.
 - **FR-033:** The system MUST let the user edit a food's calories and macros when logging it, and on saving MUST store a personal copy that is used from then on.
 
@@ -218,6 +231,13 @@ Matt can see each day of the week with its calories against that day's target.
 - **FR-044:** The deployed database MUST have a daily backup that can be restored.
 - **FR-045:** The build MUST start with one command, and the repository MUST include deploy instructions for Railway.
 - **FR-046:** No agent MUST hold credentials to deploy or to push to `main`.
+
+**Corrections and removals**
+- **FR-047:** The correction form MUST let the user edit the food's stated amount (in grams or ounces) and its calories, protein, carbs and fat for that amount, as a package label shows them. Logging MUST scale the saved values by weight.
+- **FR-048:** A correction made from an already-logged entry MUST apply to that entry and to future entries, and MUST NOT change any other past entry.
+- **FR-049:** The system MUST let the user rename a personal food and remove it from the personal layer. Neither action MUST change past entries, which keep the name and values they were logged with.
+- **FR-050:** Delete actions for entries and personal foods MUST be reachable by swiping left or from a three-dot menu.
+- **FR-051 (P3):** When saving a correction, the system MAY let the user choose to also update past entries that used the food. The default MUST be not to.
 
 ## Key Entities
 
@@ -240,7 +260,11 @@ Matt can see each day of the week with its calories against that day's target.
 | Raw or cooked | Raw first | Cooked first | Matt's choice. |
 | Day | Calendar day, resets at midnight | Rolling 24 hours | The day needs an end. The week view needs days. |
 | Meals | User picks, default Lunch | Choose by time of day | Matt's choice. Time-based is a later option. |
-| Corrections | Apply to future entries | Rewrite past entries | History stays stable. |
+| Corrections | Apply to future entries, and to the entry being corrected | Rewrite all past entries | History stays stable. An optional choice to apply backward is a P3 stretch. |
+| Editing nutrition | Edit the stated amount and the values for it | Edit per 100 g only | Matches how package labels read, and lets Matt fix a wrong serving size. |
+| Removing foods | Rename or remove by hand | Never allow removal | A typo should not stay forever. Nothing is removed automatically. |
+| Search duplicates | Hide the USDA original when a personal copy exists | Show both | Avoids duplicate results. |
+| Usage measure | Computed from the export | A usage page | Less to build. |
 | Target changes | Forward only | Retroactive | Same reason. |
 | Platform | Web app on iPhone | Native app | Agents can build and test web in Linux containers. |
 | Host | Railway | Vercel, Hostinger | One place for server and database. Matt knows it. |
@@ -267,6 +291,7 @@ Matt can see each day of the week with its calories against that day's target.
 - Sharing, coaching, social features and other users.
 - Medical advice (constitution rule 5).
 - Visual design polish. Matt will refine the interface after he can use it.
+- A logging-speed target. None is set yet. Measure first.
 
 ## Success Criteria
 
@@ -287,22 +312,27 @@ None. Matt has not said to proceed with questions open.
 
 This list must be empty before Matt approves.
 
-**Needs a decision**
+1. **Accidental deletes.** Swiping left to delete is easy to do by accident. Should a delete show a short "Undo" for a few seconds, or ask to confirm first? *Recommend: Undo, since it costs one tap less.*
+2. **Priority of "apply a correction to past entries."** Matt called it a stretch. I wrote it as Story 11, priority P3, built only after everything else. Is that the right place, or should it be a later spec?
+3. **Brand rule scope.** I read Matt's note as: the brand rule (FR-021) is for named brands such as Chick-fil-A or McDonald's, and generic foods never need a "branded" label. Is that right?
 
-1. **"Piece."** I read "just say pieces" as: the unit is called "piece", and its weight comes from the food's portion data or is entered once and saved. A piece with no weight cannot produce calories. Is that right? (Scenario 3.9, FR-027.)
-2. **How you edit nutrition.** I wrote that you edit values for one stated amount, such as the serving on a package, as the label shows it. Is that right, or do you want to edit per 100 g?
-3. **Correcting from an already-logged entry.** I wrote that the correction applies to that one entry and to future ones, not to other past entries. Is that right?
-4. **Removing a food.** Can you remove a food from your personal layer by hand, say after a typo? I recommend yes, without changing past entries. You said foods should never leave on their own.
-5. **Hiding the original.** FR-024 hides the USDA result when you have your own copy of that food. I chose this so search isn't full of duplicates. Do you agree?
-6. **Reading usage.** I wrote that success is computed from the export (FR-038, FR-039), with no usage page. Do you want a usage page instead?
-7. **Sign-in details.** The 5 attempts and 15-minute lockout are my numbers. So is staying signed in on a phone until you sign out. Are they acceptable?
-8. **Body inputs.** I wrote US units (feet and inches, pounds) and two sex options, because the formula uses two constants. Is that acceptable?
-9. **A logging-speed target.** You never gave one, and I did not invent one. Do you want a number, such as how many taps it takes to log a recent food?
+## To check during planning and building
 
-**To verify before approval (I'm working from memory)**
+- **USDA API key.** Matt will request one. It goes in the environment, never the repository.
+- **USDA license terms and rate limits.** Check when the key is issued.
+- **Brand name field.** Whether USDA branded entries carry a brand name, which FR-021 depends on. Confirm with a real call.
+- **Generic data types.** Which USDA data types count as generic (assumed Foundation and SR Legacy, with the FNDDS survey type excluded). Settled by testing real searches, starting with "chicken". Matt supplies the searches that went wrong before.
+- **Railway backups.** Confirm the chosen plan gives a restorable daily backup (FR-044). Pricing is not a concern for now.
 
-- The calorie minimums of 1,200 and 1,500.
-- USDA's license terms, API key requirement and rate limits.
-- Whether USDA branded entries carry a brand name field, since the brand rule depends on it.
-- Which USDA data types count as "generic" (I assumed Foundation and SR Legacy, and that the FNDDS survey type is excluded). Test with real searches such as "chicken".
-- Railway's current pricing, and whether its backups meet FR-044 on the plan you choose.
+## Resolved by Matt on 2026-12-13
+
+- "Piece" is a unit label. Its weight comes from the food's portion data or is entered once and saved.
+- Nutrition is edited for a stated amount, as the label shows it. The amount itself is also editable (for example 52 g to 48 g).
+- A correction made from a logged entry applies to that entry and to future ones.
+- A personal food can be renamed or removed by hand. Delete uses swipe-left or a three-dot menu.
+- A USDA original is hidden once a personal copy exists.
+- Usage is measured from the export, with no usage page.
+- Sign-in limits (five failures, 15-minute lockout, stay signed in until sign-out) are accepted for now.
+- Body inputs use US units and two sex options.
+- No logging-speed target for now.
+- Calorie minimums of 1,200 kcal (female) and 1,500 kcal (male) are verified by Matt.
