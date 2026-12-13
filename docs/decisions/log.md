@@ -2,6 +2,11 @@
 
 Newest first. Each entry: the decision, the why, and what would change our mind.
 
+## 2026-12-13 — A gate is passed by telling the agent, not by editing a file
+- **Decided:** Matt approves a spec or ratifies the constitution by telling the agent in the session. The agent records it with the date and "at Matt's instruction." Agents still never approve on their own judgment.
+- **Why:** Matt cannot edit files in the app, and requiring him to would make the gate a bottleneck. The gate is his decision, not the keystrokes.
+- **Revisit when:** An agent records an approval Matt did not mean to give. Then ask for a more explicit phrase.
+
 ## 2026-11-30 — Constitution rule 3: estimate marker is small, note is on demand
 - **Decided:** Estimated values carry a small, consistent marker (such as "~"). The confidence note moves behind a tap or hover. Overridden values lose the marker.
 - **Why:** The first draft required a clear marker and an inline confidence note. Matt said that would be a visual distraction. The marker is what protects against trusting a guess; the note is what clutters.

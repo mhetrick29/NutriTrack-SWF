@@ -10,10 +10,9 @@ Last updated: 2026-12-13
 
 ## Next
 
-1. Matt answers the 3 remaining open questions at the end of `specs/001-nutritrack-first-app/spec.md` (6 of 9 earlier ones are resolved).
-2. The remaining facts are checked during planning and building (USDA key, license and rate limits, brand field, generic data types, Railway backups).
-3. Matt ratifies the constitution (`.specify/memory/constitution.md`) and approves the spec. That is gate two. Matt cannot edit files in the app, so he must tell Claude explicitly to record each.
-4. Then Phase 2: planner, implementer and reviewer, with locked acceptance tests derived from the spec's scenarios.
+1. Matt tells Claude to ratify the constitution and approve the spec (gate two). No open questions remain in the spec; it is still `Draft` until he says so.
+2. Then Phase 2: planner, implementer and reviewer, with locked acceptance tests derived from the spec's scenarios.
+3. Matt requests a USDA API key, and has a Railway project ready for the deploy step.
 
 ## Not started
 

@@ -18,7 +18,7 @@ Interview Matt until you both agree on what is being built, then write the spec.
 2. **One question at a time.** Each answer shapes the next question, so never batch.
 3. **Always give a recommended answer** with the question, and one line on why. Matt can say "yes" to accept it.
 4. **Explore before asking.** If the repo, the constitution, the seed or an existing spec can answer a question, read them instead of asking.
-5. **Never mark the spec `Approved`.** Matt does. You leave `Status: Draft`.
+5. **Never mark the spec `Approved` on your own.** You leave `Status: Draft`. Set it to `Approved` only when Matt tells you to in the session, and record the date and "at Matt's instruction." Matt never has to edit a file. If his instruction is ambiguous, ask in one line.
 6. **Never invent an answer.** If Matt has not decided something, either keep asking or, only if Matt says "proceed with questions open", record it under Assumptions.
 
 ## Before you start
@@ -62,7 +62,7 @@ Go through `docs/standards/good-spec.md` item by item, and the smells list. Fix 
 
 ## After showing Matt
 
-Matt revises with you. When he is satisfied he sets `Status: Approved` himself. If he says the interview or the standard missed something, add it to `docs/lessons.md` with the date.
+Matt revises with you. When he is satisfied he tells you to approve it, and you set `Status: Approved`. If he says the interview or the standard missed something, add it to `docs/lessons.md` with the date.
 
 ## What this skill is not
 

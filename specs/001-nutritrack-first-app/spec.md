@@ -109,6 +109,7 @@ Matt can change an entry's quantity, unit, meal or date, or delete it. He can ex
 1. **Given** an entry, **When** I change its quantity, **Then** its values recalculate from the values stored with the entry, not from the food's current values. *Check:* automated test.
 2. **Given** an entry, **When** I move it to another meal or date, **Then** both days' totals update. *Check:* automated test.
 3. **Given** an entry, **When** I delete it by swiping left or using the menu, **Then** it disappears and the totals update. *Check:* automated test and a recorded run of the app.
+3a. **Given** I just deleted an entry, **When** I tap Undo within 5 seconds, **Then** the entry returns with the same values and the totals update. *Check:* automated test.
 4. **Given** I tap Export, **When** the download finishes, **Then** I have JSON and CSV files containing every entry, food, target and usage timestamp. *Check:* automated test that the export contains every record in the database, and Matt opens the files.
 
 ### Story 7: Use it on my phone (Priority: P1, built last)
@@ -199,7 +200,7 @@ When Matt saves a correction to a food, he can choose to also update past entrie
 - **FR-018:** The system MUST order search results as: favorites, then personal-layer foods (recents and corrected or custom foods), then USDA generic foods, then USDA branded products.
 - **FR-019:** The system MUST order results within a group by name match: exact name, then name starting with the query, then name containing every query word, then name containing some query words.
 - **FR-020:** The system MUST rank a raw entry above a cooked entry of the same food, and MUST show each result's state in its name.
-- **FR-021:** The system MUST rank branded products in the same group as USDA generic foods when the query contains a word matching a brand name on the returned results, or is 8 to 14 digits.
+- **FR-021:** The system MUST rank branded products in the same group as USDA generic foods when the query contains a word matching a brand name on the returned results, or is 8 to 14 digits. Results from a named brand MUST show the brand name; other results MUST show no brand label.
 - **FR-022:** The system MUST show an always-visible All, Generic and Brands filter.
 - **FR-023:** The system MUST show matches from the personal layer without waiting for USDA, and MUST say so when USDA is unavailable.
 - **FR-024:** The system MUST NOT show the original USDA result for a food that has a personal copy.
@@ -237,6 +238,7 @@ When Matt saves a correction to a food, he can choose to also update past entrie
 - **FR-048:** A correction made from an already-logged entry MUST apply to that entry and to future entries, and MUST NOT change any other past entry.
 - **FR-049:** The system MUST let the user rename a personal food and remove it from the personal layer. Neither action MUST change past entries, which keep the name and values they were logged with.
 - **FR-050:** Delete actions for entries and personal foods MUST be reachable by swiping left or from a three-dot menu.
+- **FR-052:** Deleting an entry or removing a personal food MUST show an Undo for 5 seconds and MUST NOT ask for confirmation first. Undo MUST restore it exactly, including its totals.
 - **FR-051 (P3):** When saving a correction, the system MAY let the user choose to also update past entries that used the food. The default MUST be not to.
 
 ## Key Entities
@@ -312,9 +314,7 @@ None. Matt has not said to proceed with questions open.
 
 This list must be empty before Matt approves.
 
-1. **Accidental deletes.** Swiping left to delete is easy to do by accident. Should a delete show a short "Undo" for a few seconds, or ask to confirm first? *Recommend: Undo, since it costs one tap less.*
-2. **Priority of "apply a correction to past entries."** Matt called it a stretch. I wrote it as Story 11, priority P3, built only after everything else. Is that the right place, or should it be a later spec?
-3. **Brand rule scope.** I read Matt's note as: the brand rule (FR-021) is for named brands such as Chick-fil-A or McDonald's, and generic foods never need a "branded" label. Is that right?
+None.
 
 ## To check during planning and building
 
@@ -336,3 +336,6 @@ This list must be empty before Matt approves.
 - Body inputs use US units and two sex options.
 - No logging-speed target for now.
 - Calorie minimums of 1,200 kcal (female) and 1,500 kcal (male) are verified by Matt.
+- Deleting shows an Undo for a few seconds, with no confirm step. (The 5-second length is my number.)
+- "Apply a correction to past entries" stays in this spec as Story 11, a P3 stretch.
+- The brand rule is for named brands such as Chick-fil-A or McDonald's. Generic results carry no brand label.

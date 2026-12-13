@@ -14,8 +14,10 @@ The factory is the main experiment. The app is its test subject.
 Agents may suggest ideas, but they never start building one on their own. Three gates belong to Matt alone:
 
 1. Accepting a proposal into the backlog.
-2. Approving a spec. (An agent never marks a spec `Approved`; Matt does.)
+2. Approving a spec, and ratifying the constitution.
 3. Merging to `main` or deploying.
+
+**How a gate is passed.** Matt passes a gate by telling the agent to, in the session. He never has to edit a file. The agent then records it, with the date and the note "at Matt's instruction." An agent never marks a spec `Approved` or ratifies the constitution on its own judgment, and never treats an ambiguous remark as a go-ahead. If it isn't clear, it asks in one line.
 
 No agent pushes to `main` or holds deploy credentials. Branch protection on `main` is the real enforcement; this text is only the intent.
 
