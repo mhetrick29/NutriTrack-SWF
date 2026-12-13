@@ -1,7 +1,7 @@
 # Feature Spec: [FEATURE NAME]
 
 - **Folder:** `specs/NNN-feature-name/`
-- **Status:** Draft <!-- Draft | Approved. Only Matt sets Approved. -->
+- **Status:** Draft <!-- Draft | Approved. Set Approved only when Matt tells you to; record the date and "at Matt's instruction." -->
 - **Date:** YYYY-MM-DD
 - **Constitution:** checked against `.specify/memory/constitution.md` on YYYY-MM-DD
 
