@@ -2,6 +2,18 @@
 
 Newest first. Each entry: the decision, the why, and what would change our mind.
 
+## 2026-12-13 — Stack: TypeScript, Next.js and Postgres
+- **Decided:** NutriTrack is built in TypeScript with Next.js and Postgres, tested with Vitest and Playwright, hosted on Railway.
+- **Rejected:** Python FastAPI with HTMX (recommended by Claude because Matt already runs FastAPI on Jarvis and it has fewer moving parts) and Django with HTMX (more framework magic, plus an admin site to lock down for constitution rule 1).
+- **Why:** Matt's choice. Next.js makes richer phone UI such as swipe-to-delete easier, and agents have seen a lot of it. Accepted cost: more framework surface to review. _Matt to add his own reason here if it differs._
+- **Revisit when:** Reviewing diffs is slowed by framework complexity, or the auth-on-every-route check (rule 1) is hard to prove in Next.js routing.
+
+## 2026-12-13 — First factory slice: sign-in and targets
+- **Decided:** The first feature through the Phase 2 forward pass is spec 001 Stories 1 (sign-in) and 2 (set daily targets). The planner takes only these two stories. Food logging (Story 3) is the second slice.
+- **Why:** The first run should test the factory, not USDA. Stories 1 and 2 need no outside service or API key, and Story 2's worked example (2,390 kcal, 209 g protein, 239 g carbs, 66 g fat) gives exact numbers for locked acceptance tests. A failure can then be blamed on the planner, implementer or reviewer, not on USDA data. Rejected: sign-in plus logging one food (needs the USDA key, recorded responses and the most complex ranking rules in the spec) and sign-in plus a Railway deploy (little logic for the reviewer to check).
+- **Accepted cost:** Matt cannot use the app after slice 1.
+- **Revisit when:** The slice turns out too thin to exercise the planner (for example, the plan is trivially one task), or the loop works and slice 2 is due.
+
 ## 2026-12-13 — A gate is passed by telling the agent, not by editing a file
 - **Decided:** Matt approves a spec or ratifies the constitution by telling the agent in the session. The agent records it with the date and "at Matt's instruction." Agents still never approve on their own judgment.
 - **Why:** Matt cannot edit files in the app, and requiring him to would make the gate a bottleneck. The gate is his decision, not the keystrokes.
