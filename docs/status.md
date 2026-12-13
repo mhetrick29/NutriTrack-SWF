@@ -6,7 +6,7 @@ Last updated: 2026-12-13
 
 **Phase 0 (foundation): done.**
 
-**Phase 1 (spec writer): first run complete.** The `spec-writer` interview ran in Claude Code and produced `specs/001-nutritrack-first-app/spec.md`, status **Draft**. It is not ready to approve: it has open questions and facts to verify (see the end of the spec).
+**Phase 1 (spec writer): first run complete.** The `spec-writer` interview ran in Claude Code and produced `specs/001-nutritrack-first-app/spec.md`, status **Draft**. It has no open questions left and is waiting for Matt's go-ahead to approve. A short list of facts is checked during planning (see the end of the spec).
 
 ## Next
 
