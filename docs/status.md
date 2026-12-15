@@ -6,13 +6,13 @@ Last updated: 2026-12-13
 
 **Phase 0 (foundation): done.**
 
-**Phase 1 (spec writer): first run complete.** The `spec-writer` interview ran in Claude Code and produced `specs/001-nutritrack-first-app/spec.md`, status **Draft**. It has no open questions left and is waiting for Matt's go-ahead to approve. A short list of facts is checked during planning (see the end of the spec).
+**Phase 1 (spec writer): done.** The first interview produced `specs/001-nutritrack-first-app/spec.md`. **Approved 2026-12-15**, and the constitution was **ratified** the same day, both at Matt's instruction. Gate two is passed.
 
 ## Next
 
-1. Matt tells Claude to ratify the constitution and approve the spec (gate two). No open questions remain in the spec; it is still `Draft` until he says so.
-2. Then Phase 2: planner, implementer and reviewer, with locked acceptance tests derived from the spec's scenarios.
-3. Matt requests a USDA API key, and has a Railway project ready for the deploy step.
+1. **Phase 2 design.** Decide the planner, implementer and reviewer, and how acceptance tests are derived from the spec's scenarios and locked against edits by the implementer. Plan how the 7 P1 stories are ordered and built one at a time.
+2. **Matt's setup tasks.** Request a USDA API key. Have a Railway project ready for the deploy step. Turn on branch protection for `main`.
+3. Push one small story through the whole forward pass by hand, tracking cost, before any larger run.
 
 ## Not started
 

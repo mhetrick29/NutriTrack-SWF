@@ -1,9 +1,9 @@
 # Feature Spec: NutriTrack first app
 
 - **Folder:** `specs/001-nutritrack-first-app/`
-- **Status:** Draft <!-- Only Matt sets Approved. -->
+- **Status:** Approved on 2026-12-15, at Matt's instruction (recorded by Claude)
 - **Date:** 2026-12-13
-- **Constitution:** checked against `.specify/memory/constitution.md` on 2026-12-13. The constitution is still unratified.
+- **Constitution:** checked against `.specify/memory/constitution.md` on 2026-12-13. The constitution was ratified on 2026-12-15, with no change to its rules since the check.
 
 ## Summary
 

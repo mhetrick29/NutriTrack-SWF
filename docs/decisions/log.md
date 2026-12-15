@@ -2,6 +2,11 @@
 
 Newest first. Each entry: the decision, the why, and what would change our mind.
 
+## 2026-12-15 — Constitution ratified and spec 001 approved
+- **Decided:** Matt ratified the constitution and approved `specs/001-nutritrack-first-app/spec.md`. Both were recorded by Claude at his instruction, after the open questions were closed.
+- **Why:** Gate two of the forward pass. Planning can start.
+- **Revisit when:** Planning or building shows the spec is wrong or incomplete. Change it then with a dated note here, and log the failure in `docs/lessons.md`.
+
 ## 2026-12-13 — A gate is passed by telling the agent, not by editing a file
 - **Decided:** Matt approves a spec or ratifies the constitution by telling the agent in the session. The agent records it with the date and "at Matt's instruction." Agents still never approve on their own judgment.
 - **Why:** Matt cannot edit files in the app, and requiring him to would make the gate a bottleneck. The gate is his decision, not the keystrokes.

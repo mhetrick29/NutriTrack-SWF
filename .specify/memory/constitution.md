@@ -1,6 +1,6 @@
 # NutriTrack Constitution
 
-**DRAFT.** These come from the version 1 draft. Matt edits and ratifies. Until he does, treat them as proposed.
+**Ratified** on 2026-12-15, at Matt's instruction.
 
 Every spec, plan and diff must respect these rules. A spec or plan that cannot is not approved until Matt amends the rule or the spec. This file is amended rarely, and each amendment is logged in `docs/decisions/log.md`.
 
@@ -19,4 +19,4 @@ This file holds rules about **the app**. Rules about how the factory behaves are
 ## Ratification
 
 - Proposed: 2026-11-30
-- Ratified by Matt: _not yet_
+- Ratified by Matt: 2026-12-15, at Matt's instruction (recorded by Claude)
